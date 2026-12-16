@@ -5,10 +5,10 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  // Dates are "YYYY-MM-DD"; parse as local dates so they don't shift by timezone.
+  // Dates are "YYYY-MM-DD" (single digits like "2026-9-5" are fine too); parse as local dates so they don't shift by timezone.
   // Anything else (e.g. "TBD") counts as a future date that isn't set yet.
   const parse = (s) => {
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "").trim());
+    const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s || "").trim());
     return m ? new Date(+m[1], m[2] - 1, +m[3]) : null;
   };
   const when = (s) => { const d = parse(s); return d ? d.getTime() : Infinity; }; // TBD sorts last
@@ -130,21 +130,33 @@
   // ---------- Online seminars ----------
   $("seminar-blurb").textContent = D.seminarBlurb || "";
   const seminars = [...D.seminars].sort((a, b) => when(b.date) - when(a.date)); // newest first (TBD on top)
-  const nextSem = [...seminars].reverse().find((s) => !isPast(s.date));
+  // Featured talk: the next scheduled one if any, otherwise the most recent past one.
+  // (Talks with a "TBD" date are listed but never featured.)
+  const dated = seminars.filter((s) => parse(s.date));
+  const nextSem = [...dated].reverse().find((s) => !isPast(s.date));
+  const featured = nextSem || dated.find((s) => isPast(s.date));
+  const speakerHtml = (s) => {
+    // Link just the name: "Jisang Park (Stanford)" → link "Jisang Park", keep "(Stanford)" plain.
+    const [, name, rest] = /^(.*?)(\s*\([^()]*\))?$/.exec(String(s.speaker || ""));
+    const who = s.link
+      ? `<a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(name)}</a>${esc(rest || "")}`
+      : esc(s.speaker);
+    return who + (s.affiliation ? " · " + esc(s.affiliation) : "");
+  };
   $("seminar-list").innerHTML = seminars.map((s) => {
     const wasHeld = isPast(s.date);
-    const isNext = s === nextSem;
+    const isFeatured = s === featured;
     let tag = "";
-    if (isNext) tag = s.link
-      ? `<a class="tag next" href="${esc(s.link)}" target="_blank" rel="noopener">Join →</a>`
-      : `<span class="tag next">Next</span>`;
+    if (!wasHeld && s.join) tag = `<a class="tag next" href="${esc(s.join)}" target="_blank" rel="noopener">Join →</a>`;
+    else if (s === nextSem) tag = `<span class="tag next">Next</span>`;
     else if (wasHeld && s.recording) tag = `<a class="tag past" href="${esc(s.recording)}" target="_blank" rel="noopener">Recording</a>`;
+    else if (isFeatured) tag = `<span class="tag next">Latest</span>`;
     return `
-      <li class="seminar${isNext ? " is-next" : ""}">
+      <li class="seminar${isFeatured ? " is-next" : ""}">
         <div class="month">${esc(fmtMonth(s.date))}<small>${esc(fmtDay(s.date))}</small></div>
         <div>
           <p class="title">${esc(s.title)}</p>
-          <div class="speaker">${esc(s.speaker)}${s.affiliation ? " · " + esc(s.affiliation) : ""}</div>
+          <div class="speaker">${speakerHtml(s)}</div>
         </div>
         <div>${tag}</div>
       </li>`;
@@ -165,12 +177,12 @@
 
   $("home-seminar").innerHTML = `
     <a class="mini" href="#seminars">
-      <span class="kind">Online seminar</span>
-      ${nextSem ? `
-        <h3>${esc(nextSem.title)}</h3>
+      <span class="kind">${nextSem ? "Next online seminar" : "Latest online seminar"}</span>
+      ${featured ? `
+        <h3>${esc(featured.title)}</h3>
         <div class="meta">
-          <div>🎤 ${esc(nextSem.speaker)}${nextSem.affiliation ? " · " + esc(nextSem.affiliation) : ""}</div>
-          <div>📅 ${esc(fmtDate(nextSem.date))}</div>
+          <div>🎤 ${esc(featured.speaker)}${featured.affiliation ? " · " + esc(featured.affiliation) : ""}</div>
+          <div>📅 ${esc(fmtDate(featured.date))}</div>
         </div>` : `<p class="muted">Next seminar to be announced.</p>`}
       <span class="more">All seminars →</span>
     </a>`;

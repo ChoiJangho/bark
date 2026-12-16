@@ -11,7 +11,6 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#about">
-        <span class="brand-mark">BARK</span>
         <span class="brand-text">
           <strong>Bay Area Robotics Korean</strong>
           <small>베이 에어리어 한인 로보틱스 모임</small>
@@ -32,8 +31,16 @@
         <h1>Korean roboticists in the Bay Area</h1>
         <p class="lead" id="about-lead"></p>
       </div>
-      <div class="cards" id="about-cards"></div>
-      <div class="contact" id="about-contact"></div>
+      <p class="contact" id="about-contact"></p>
+
+      <h2 class="section-title">Coming up</h2>
+      <div class="coming-up">
+        <div id="home-event"></div>
+        <div id="home-seminar"></div>
+      </div>
+
+      <h2 class="section-title">Organizers</h2>
+      <div class="organizers" id="organizers"></div>
     </section>
 
     <!-- OFFLINE EVENTS -->
@@ -57,7 +64,25 @@
   </footer>
 
   <!-- Edit content in data.js; no build step needed. -->
+  <!-- Photo gallery viewer -->
+  <div class="gallery" id="gallery" hidden role="dialog" aria-modal="true" aria-labelledby="gallery-title">
+    <div class="gallery-top">
+      <div>
+        <strong id="gallery-title"></strong>
+        <span id="gallery-count"></span>
+      </div>
+      <button class="gallery-close" id="gallery-close" aria-label="Close">✕</button>
+    </div>
+    <div class="gallery-stage">
+      <button class="gallery-nav prev" id="gallery-prev" aria-label="Previous photo">‹</button>
+      <img id="gallery-img" alt="">
+      <button class="gallery-nav next" id="gallery-next" aria-label="Next photo">›</button>
+    </div>
+    <div class="gallery-thumbs" id="gallery-thumbs"></div>
+  </div>
+
   <script src="data.js"></script>
+  <script src="galleries.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

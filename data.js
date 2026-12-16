@@ -16,27 +16,35 @@ window.SITE = {
       "engineers, and students working in robotics across academia and industry in the " +
       "San Francisco Bay Area. We meet in person, host a monthly online seminar, and help " +
       "each other grow.",
-    cards: [
-      { title: "Connect", text: "Meet people working on robotics at universities, startups, and big tech around the Bay." },
-      { title: "Learn", text: "A monthly online seminar where members and guests share their research and products." },
-      { title: "Grow", text: "Career advice, mentoring for students, and a friendly place to talk shop in Korean or English." },
-    ],
     // Plain HTML is allowed here (links, etc.)
-    contactHtml:
-      'Want to join or give a talk? Email us at <a href="mailto:contact@example.com">contact@example.com</a>.',
+    // contactHtml:
+    //   'Want to join or give a talk? Email us at <a href="mailto:contact@example.com">contact@example.com</a>.',
   },
+
+  // Shown on the front page. Put photos in images/ (square crops look best).
+  // link (optional): personal website; the name becomes a link.
+  organizers: [
+    { name: "Jongwoo Lee", affiliation: "Tesla", photo: "images/organizers/jongwoo.jpeg", link: "" },
+    { name: "Jason Choi", affiliation: "UCLA", photo: "images/organizers/jason.jpg", link: "" },
+    { name: "Yuna Yoo", affiliation: "UC Berkeley", photo: "images/organizers/yuna.jpg", link: "" },
+    { name: "Hojune Kim", affiliation: "Stanford", photo: "images/organizers/hojune.jpg", link: "" },
+    { name: "Jin Ryu", affiliation: "Tesla", photo: "images/organizers/jin.jpeg", link: "" },
+  ],
 
   events: [
     {
       title: "New Year Robotics Meetup",
-      date: "2027-01-23",
-      time: "6:00–9:00 PM",
-      location: "Palo Alto, CA",
-      description: "Kick off 2027 with food, lightning talks, and lab demos.",
+      date: "TBD",
+      time: "TBD",
+      location: "TBD",
+      description: "New Year Robotics Meetup",
       image: "images/placeholder.svg",
       link: "", // RSVP link (e.g. Luma, Google Form). Leave "" to hide the button.
     },
-    { title: "Fall Networking Night", date: "2026-10-17", location: "San Francisco, CA", image: "images/placeholder.svg" },
+    // gallery: a folder under images/events/. Clicking the card opens its photos.
+    // After adding photos, run: python3 update_galleries.py
+    // image is the cover photo; leave it out to use the first gallery photo.
+    { title: "2026 End-of-Year Party", date: "2026-12-05", location: "Mountain View, CA", gallery: "images/events/2026-winter" },
     { title: "Summer BBQ & Demo Day", date: "2026-07-11", location: "Mountain View, CA", image: "images/placeholder.svg" },
     { title: "Spring Lab Tour", date: "2026-04-18", location: "Berkeley, CA", image: "images/placeholder.svg" },
   ],

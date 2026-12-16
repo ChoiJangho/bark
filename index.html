@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bay Area Robotics Korean</title>
+  <meta name="description" content="A community of Korean roboticists in the San Francisco Bay Area.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#about">
+        <span class="brand-mark">BARK</span>
+        <span class="brand-text">
+          <strong>Bay Area Robotics Korean</strong>
+          <small>베이 에어리어 한인 로보틱스 모임</small>
+        </span>
+      </a>
+      <nav class="tabs" role="tablist">
+        <a role="tab" href="#about" data-tab="about">About us</a>
+        <a role="tab" href="#events" data-tab="events">Offline Events</a>
+        <a role="tab" href="#seminars" data-tab="seminars">Online Seminar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ABOUT -->
+    <section id="tab-about" class="panel" role="tabpanel">
+      <div class="hero">
+        <h1>Korean roboticists in the Bay Area</h1>
+        <p class="lead" id="about-lead"></p>
+      </div>
+      <div class="cards" id="about-cards"></div>
+      <div class="contact" id="about-contact"></div>
+    </section>
+
+    <!-- OFFLINE EVENTS -->
+    <section id="tab-events" class="panel" role="tabpanel" hidden>
+      <h2 class="section-title">Next event</h2>
+      <div id="upcoming"></div>
+      <h2 class="section-title">Past events</h2>
+      <div class="grid" id="past-events"></div>
+    </section>
+
+    <!-- ONLINE SEMINAR -->
+    <section id="tab-seminars" class="panel" role="tabpanel" hidden>
+      <h2 class="section-title">Monthly online seminar</h2>
+      <p class="muted" id="seminar-blurb"></p>
+      <ol class="seminar-list" id="seminar-list"></ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© <span id="year"></span> Bay Area Robotics Korean</div>
+  </footer>
+
+  <!-- Edit content in data.js; no build step needed. -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

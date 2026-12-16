@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3e3e6"/>
+      <stop offset="1" stop-color="#dfe7f3"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <g fill="none" stroke="#8a93a6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".7">
+    <rect x="300" y="200" width="200" height="150" rx="24"/>
+    <circle cx="355" cy="270" r="16"/>
+    <circle cx="445" cy="270" r="16"/>
+    <path d="M400 200 v-40 M380 160 h40 M350 350 v50 M450 350 v50 M300 270 h-40 M500 270 h40"/>
+  </g>
+  <text x="400" y="480" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#646b7a">Event photo</text>
+</svg>

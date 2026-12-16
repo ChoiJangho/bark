@@ -45,18 +45,20 @@ window.SITE = {
     // After adding photos, run: python3 update_galleries.py
     // image is the cover photo; leave it out to use the first gallery photo.
     { title: "2026 End-of-Year Party", date: "2026-12-05", location: "Mountain View, CA", gallery: "images/events/2026-winter" },
-    { title: "Summer BBQ & Demo Day", date: "2026-07-11", location: "Mountain View, CA", image: "images/placeholder.svg" },
-    { title: "Spring Lab Tour", date: "2026-04-18", location: "Berkeley, CA", image: "images/placeholder.svg" },
+    { title: "Fall Gathering", date: "2026-10-10", location: "Mountain View, CA", image: "images/placeholder.svg" },
+    { title: "Summer Gathering", date: "2026-07-11", location: "Mountain View, CA", image: "images/placeholder.svg" },
   ],
 
-  seminarBlurb: "We host an online seminar once a month. Talks are about 40 minutes followed by Q&A.",
+  seminarBlurb: "We host an online seminar once a month.",
 
   seminars: [
-    // link: join link for the upcoming talk; recording: link for past talks (both optional)
-    { date: "2027-01-14", speaker: "Speaker Name", affiliation: "Affiliation", title: "Talk title goes here", link: "" },
-    { date: "2026-12-10", speaker: "Speaker Name", affiliation: "Affiliation", title: "Talk title goes here", recording: "" },
-    { date: "2026-11-12", speaker: "Speaker Name", affiliation: "Affiliation", title: "Talk title goes here" },
-    { date: "2026-10-08", speaker: "Speaker Name", affiliation: "Affiliation", title: "Talk title goes here" },
-    { date: "2026-09-10", speaker: "Speaker Name", affiliation: "Affiliation", title: "Talk title goes here" },
+    // Optional: link = speaker's page (name becomes a link), join = Zoom/Meet link for an
+    // upcoming talk (shows a Join button), recording = video link for a past talk.
+    // The next talk is highlighted; if none is scheduled, the most recent one is.
+    { date: "2026-11-23", speaker: "Seungjae Lee (NVIDIA GEAR & Univ. of Maryland)", title: "Beyond Action Labels: Learning Robot Manipulation from Human Demonstrations", link: "https://scholar.google.com/citations?user=hpR9h74AAAAJ&hl=en&oi=ao" },
+    { date: "2026-10-10", speaker: "Jisang Park (Stanford)", title: "Better Representations, Better Policies: Learning Bimanual Mobile Manipulation", link: "https://scholar.google.com/citations?hl=en&user=YXjaSZoAAAAJ" },
+    { date: "2026-09-10", speaker: "Suhan Kim (Stanford), Jason Choi (UCLA), Yelin Kim (Amazon)", title: "Robotics Faculty Job Applications"},
+    { date: "2026-08-27", speaker: "Hojune Kim (Stanford)", title: "Photorealism at Scale: Breaking the Robot Data Bottleneck for Humanoid VLA", link: "https://scholar.google.com/citations?hl=en&user=C6-Y7OcAAAAJ" },
+    { date: "2026-02-05", speaker: "Joohwan Seo (UC Berkeley)", title: "Geometric Control and Learning on SE(3) for Robotic Manipulations", link:"https://scholar.google.com/citations?user=fiTeDm0AAAAJ&hl=en&oi=ao" },
   ],
 };

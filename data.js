@@ -12,7 +12,7 @@
 window.SITE = {
   about: {
     lead:
-      "Bay Area Robotics Korean is a community of Korean and Korean-American researchers, " +
+      "Robot Moim is a community of Korean and Korean-American researchers, " +
       "engineers, and students working in robotics across academia and industry in the " +
       "San Francisco Bay Area. We meet in person, host a monthly online seminar, and help " +
       "each other grow.",
@@ -24,11 +24,11 @@ window.SITE = {
   // Shown on the front page. Put photos in images/ (square crops look best).
   // link (optional): personal website; the name becomes a link.
   organizers: [
-    { name: "Jongwoo Lee", affiliation: "Tesla", photo: "images/organizers/jongwoo.jpeg", link: "" },
-    { name: "Jason Choi", affiliation: "UCLA", photo: "images/organizers/jason.jpg", link: "" },
-    { name: "Yuna Yoo", affiliation: "UC Berkeley", photo: "images/organizers/yuna.jpg", link: "" },
-    { name: "Hojune Kim", affiliation: "Stanford", photo: "images/organizers/hojune.jpg", link: "" },
-    { name: "Jin Ryu", affiliation: "Tesla", photo: "images/organizers/jin.jpeg", link: "" },
+    { name: "Jongwoo Lee", affiliation: "", photo: "images/organizers/jongwoo.jpeg", link: "" },
+    { name: "Jason Choi", affiliation: "", photo: "images/organizers/jason.jpg", link: "" },
+    { name: "Yuna Yoo", affiliation: "", photo: "images/organizers/yuna.jpg", link: "" },
+    { name: "Hojune Kim", affiliation: "", photo: "images/organizers/hojune.jpg", link: "" },
+    { name: "Jin Ryu", affiliation: "", photo: "images/organizers/jin.jpeg", link: "" },
   ],
 
   events: [
@@ -40,13 +40,32 @@ window.SITE = {
       description: "New Year Robotics Meetup",
       image: "images/placeholder.svg",
       link: "", // RSVP link (e.g. Luma, Google Form). Leave "" to hide the button.
+      // Optional on any event (upcoming or past). Leave out or [] to hide the section.
+      //  speakers: role (e.g. "Keynote", "Panelist", "Moderator") and link are optional.
+      //  sponsors: logo (put files in images/sponsors/) and link are optional;
+      //            without a logo the sponsor's name is shown instead.
+      // speakers: [
+      //   { name: "Speaker Name", affiliation: "Affiliation", role: "Keynote", link: "" },
+      //   { name: "Panelist Name", affiliation: "Affiliation", role: "Panelist", link: "" },
+      //   { name: "Panelist Name", affiliation: "Affiliation", role: "Panelist", link: "" },
+      // ],
+      // sponsors: [
+      //   { name: "Sponsor Name", logo: "", link: "" },
+      //   { name: "Sponsor Name", logo: "", link: "" },
+      // ],
     },
+    // Past events: fill speakers/sponsors the same way as above, e.g.
+    //   speakers: [{ name: "…", affiliation: "…", role: "Panelist" }],
+    //   sponsors: [{ name: "…" }],   (past events show sponsors as text, no logo)
     // gallery: a folder under images/events/. Clicking the card opens its photos.
     // After adding photos, run: python3 update_galleries.py
     // image is the cover photo; leave it out to use the first gallery photo.
-    { title: "2026 End-of-Year Party", date: "2026-12-05", location: "Mountain View, CA", gallery: "images/events/2026-winter" },
-    { title: "Fall Gathering", date: "2026-10-10", location: "Mountain View, CA", image: "images/placeholder.svg" },
-    { title: "Summer Gathering", date: "2026-07-11", location: "Mountain View, CA", image: "images/placeholder.svg" },
+    { title: "2026 End-of-Year Party", date: "2026-12-05", location: "Mountain View, CA", gallery: "images/events/2026-winter",
+      speakers: [{name: "Joel Jang"}, {name: "Seungjae Lee"}, {name: "Youngsun Wi"}], sponsors: [{ name: "LG Electronics"}, { name: "DivZero", link: "https://d1v0.com/" }, { name: "SVC Silicon Valley", link: "https://k-startupcenter.org/svc-eng/CMS/Contents/Contents.do?mCode=MN011" }] },
+    { title: "2026 Fall Gathering", date: "2026-10-10", location: "Mountain View, CA", image: "images/placeholder.svg",
+      speakers: [], sponsors: [{ name: "DivZero", link: "https://d1v0.com/" }, { name: "SVC Silicon Valley", link: "https://k-startupcenter.org/svc-eng/CMS/Contents/Contents.do?mCode=MN011" }] },
+    { title: "2026 Summer Gathering", date: "2026-07-11", location: "Mountain View, CA", image: "images/placeholder.svg",
+      speakers: [], sponsors: [{ name: "LG CNS"}, { name: "DivZero", link: "https://d1v0.com/" }, { name: "SVC Silicon Valley", link: "https://k-startupcenter.org/svc-eng/CMS/Contents/Contents.do?mCode=MN011" }] },
   ],
 
   seminarBlurb: "We host an online seminar once a month.",

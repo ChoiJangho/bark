@@ -38,6 +38,27 @@
   const past = events.filter((e) => isPast(e.date)).reverse();
   const next = upcoming[0];
 
+  // "Panels & Speakers" and "Sponsors" (both optional on any event)
+  const linkIf = (url, html) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${html}</a>` : html;
+  const speakersBlock = (e) => (e.speakers || []).length ? `
+    <div class="extra">
+      <h4>Panels &amp; Speakers</h4>
+      <ul class="speakers">${e.speakers.map((p) => `
+        <li>
+          <span class="who">${linkIf(p.link, esc(p.name))}</span>${p.affiliation ? ` <span class="aff">${esc(p.affiliation)}</span>` : ""}
+          ${p.role ? `<span class="role">${esc(p.role)}</span>` : ""}
+        </li>`).join("")}
+      </ul>
+    </div>` : "";
+  const sponsorsBlock = (e) => (e.sponsors || []).length ? `
+    <div class="extra">
+      <h4>Sponsors</h4>
+      <div class="sponsors">${e.sponsors.map((sp) => linkIf(sp.link, sp.logo
+        ? `<img class="sponsor-logo" src="${src(sp.logo)}" alt="${esc(sp.name)}" title="${esc(sp.name)}">`
+        : `<span class="sponsor-name">${esc(sp.name)}</span>`)).join("")}
+      </div>
+    </div>` : "";
+
   $("upcoming").innerHTML = next ? `
     <article class="upcoming">
       <img src="${src(coverOf(next))}" alt="${esc(next.title)}">
@@ -49,6 +70,8 @@
           ${next.location ? `<div>📍 ${esc(next.location)}</div>` : ""}
         </div>
         ${next.description ? `<p>${esc(next.description)}</p>` : ""}
+        ${speakersBlock(next)}
+        ${sponsorsBlock(next)}
         ${next.link ? `<a class="button" href="${esc(next.link)}" target="_blank" rel="noopener">RSVP</a>` : ""}
       </div>
     </article>` : `<div class="empty">No upcoming event scheduled yet. Stay tuned!</div>`;
@@ -63,6 +86,18 @@
       <div class="body">
         <h3>${esc(e.title)}</h3>
         <div class="meta">${esc(fmtDate(e.date))}${e.location ? " · " + esc(e.location) : ""}</div>
+        ${(e.speakers || []).length ? `
+        <div class="record">
+          <h4>Panels &amp; Speakers</h4>
+          <ul>${e.speakers.map((p) => `
+            <li><span class="who">${esc(p.name)}</span>${p.affiliation ? ` <span class="aff">${esc(p.affiliation)}</span>` : ""}${p.role ? ` <span class="role">${esc(p.role)}</span>` : ""}</li>`).join("")}
+          </ul>
+        </div>` : ""}
+        ${(e.sponsors || []).length ? `
+        <div class="record">
+          <h4>Sponsors</h4>
+          <p>${e.sponsors.map((sp) => esc(sp.name)).join(" · ")}</p>
+        </div>` : ""}
       </div>`;
     return n
       ? `<button type="button" class="event clickable" data-past="${i}" aria-label="View photos: ${esc(e.title)}">${inner}</button>`
